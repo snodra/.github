@@ -77,7 +77,7 @@ libraries give every service the same delivery, retry and saga semantics.
 | **[Snodra Server](https://github.com/snodra/snodra-server)** | The stateless gRPC router, dashboard and control plane | Rust, tonic | `docker run -p 7000:7000 -p 7001:7001 -e SNODRA_SERVER_CATALOG=off snodra/snodra-server:0.7.0` |
 | **[snodra-messaging](https://github.com/snodra/snodra-messaging)** | Spring Boot starter: buses, handlers, outbox, sagas, testing kits | Kotlin, Spring Boot 4 | [`com.damoreira.snodra:snodra-messaging`](https://central.sonatype.com/artifact/com.damoreira.snodra/snodra-messaging) |
 | **[snodra-messaging-rs](https://github.com/snodra/snodra-messaging-rs)** | One builder for the hub client, event store, outbox and handlers | Rust | [`snodra-messaging-rs`](https://crates.io/crates/snodra-messaging-rs) |
-| **[snodra-messaging-python](https://github.com/snodra/snodra-messaging-python)** | asyncio client with processors, control, dead letters, sagas and external calls, at feature level 4 | Python | [`0.8.0`](https://pypi.org/project/snodra-messaging/0.8.0/) |
+| **[snodra-messaging-python](https://github.com/snodra/snodra-messaging-python)** | asyncio client with processors, control, dead letters, sagas and external calls, at feature level 4, declaring message contracts to the server's schema catalogue | Python | [latest release](https://pypi.org/project/snodra-messaging/) |
 | **[snodra-messaging-go](https://github.com/snodra/snodra-messaging-go)** | Go client with processors, control, dead letters, sagas and external calls, at feature level 4, declaring message contracts to the server's schema catalogue | Go | [latest release](https://github.com/snodra/snodra-messaging-go/releases/latest) |
 | **[snodra-event-browser](https://github.com/snodra/snodra-event-browser)** | Read-only event browser add-on for the dashboard | Rust | `docker run snodra/snodra-event-browser:0.3.3` |
 | **[snodra-conformance](https://github.com/snodra/snodra-conformance)** | The protocol conformance runner and reference service | Rust | `cargo run -p snodra-conformance` |
@@ -129,9 +129,9 @@ go get github.com/snodra/snodra-messaging-go/mongo@latest      # or /sql
 **Python**
 
 ```sh
-pip install snodra-messaging==0.8.0
-pip install snodra-messaging-kafka==0.8.0      # or snodra-messaging-rabbitmq
-pip install snodra-messaging-mongo==0.8.0      # or snodra-messaging-sql
+pip install snodra-messaging
+pip install snodra-messaging-kafka      # or snodra-messaging-rabbitmq
+pip install snodra-messaging-mongo      # or snodra-messaging-sql
 ```
 
 Then take the shortest path from a running server to a registered handler:
