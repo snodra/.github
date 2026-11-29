@@ -78,7 +78,7 @@ libraries give every service the same delivery, retry and saga semantics.
 | **[snodra-messaging](https://github.com/snodra/snodra-messaging)** | Spring Boot starter: buses, handlers, outbox, sagas, testing kits | Kotlin, Spring Boot 4 | [`com.damoreira.snodra:snodra-messaging`](https://central.sonatype.com/artifact/com.damoreira.snodra/snodra-messaging) |
 | **[snodra-messaging-rs](https://github.com/snodra/snodra-messaging-rs)** | One builder for the hub client, event store, outbox and handlers | Rust | [`snodra-messaging-rs`](https://crates.io/crates/snodra-messaging-rs) |
 | **[snodra-messaging-python](https://github.com/snodra/snodra-messaging-python)** | asyncio client with processors, control, dead letters, sagas and external calls, at feature level 4 | Python | [`0.8.0`](https://pypi.org/project/snodra-messaging/0.8.0/) |
-| **[snodra-messaging-go](https://github.com/snodra/snodra-messaging-go)** | Go client with processors, control, dead letters, sagas and external calls, at feature level 4 | Go | [`v0.7.0`](https://github.com/snodra/snodra-messaging-go/releases/tag/v0.7.0) |
+| **[snodra-messaging-go](https://github.com/snodra/snodra-messaging-go)** | Go client with processors, control, dead letters, sagas and external calls, at feature level 4, declaring message contracts to the server's schema catalogue | Go | [latest release](https://github.com/snodra/snodra-messaging-go/releases/latest) |
 | **[snodra-event-browser](https://github.com/snodra/snodra-event-browser)** | Read-only event browser add-on for the dashboard | Rust | `docker run snodra/snodra-event-browser:0.3.3` |
 | **[snodra-conformance](https://github.com/snodra/snodra-conformance)** | The protocol conformance runner and reference service | Rust | `cargo run -p snodra-conformance` |
 | **[snodra-site](https://github.com/snodra/snodra-site)** | The documentation portal behind `snodra.damoreira.com` | Astro Starlight | [snodra.damoreira.com](https://snodra.damoreira.com/docs/) |
@@ -93,7 +93,7 @@ docker run --rm -p 7000:7000 -p 7001:7001 -e SNODRA_SERVER_CATALOG=off snodra/sn
 
 gRPC is on `7000` and the dashboard on <http://localhost:7001/ui/>. `SNODRA_SERVER_CATALOG=off` is there because
 server 0.7 keeps a schema catalogue by default and refuses services that declare no contracts, which the released
-client libraries do not yet. With no configuration the server
+client libraries do not yet (the Go client already does: with it, run server 0.8 or later without the setting). With no configuration the server
 accepts anonymous clients; production settings, TLS and ACLs are in the
 [server reference](https://snodra.damoreira.com/docs/server/).
 
@@ -121,9 +121,9 @@ cargo add snodra-messaging-mongo@0.8        # or snodra-messaging-sqlx with a da
 **Go**
 
 ```sh
-go get github.com/snodra/snodra-messaging-go@v0.7.0
-go get github.com/snodra/snodra-messaging-go/kafka@v0.7.0      # or /rabbitmq
-go get github.com/snodra/snodra-messaging-go/mongo@v0.7.0      # or /sql
+go get github.com/snodra/snodra-messaging-go@latest
+go get github.com/snodra/snodra-messaging-go/kafka@latest      # or /rabbitmq
+go get github.com/snodra/snodra-messaging-go/mongo@latest      # or /sql
 ```
 
 **Python**
