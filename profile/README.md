@@ -13,7 +13,7 @@ in the request path.
 [![Documentation](https://img.shields.io/badge/docs-snodra.damoreira.com-0B5FFF?logo=readthedocs&logoColor=white)](https://snodra.damoreira.com/docs/)
 [![Server](https://img.shields.io/github/v/release/snodra/snodra-server?label=server&color=10B981)](https://github.com/snodra/snodra-server/releases)
 [![Kotlin](https://img.shields.io/maven-central/v/com.damoreira.snodra/snodra-messaging?label=Kotlin&color=F43F7E)](https://central.sonatype.com/artifact/com.damoreira.snodra/snodra-messaging)
-[![Rust](https://img.shields.io/crates/v/snodra-messaging-rs?label=Rust&color=F74C00)](https://crates.io/crates/snodra-messaging-rs)
+[![Rust](https://img.shields.io/crates/v/snodra-messaging?label=Rust&color=F74C00)](https://crates.io/crates/snodra-messaging)
 [![Go](https://img.shields.io/github/v/tag/snodra/snodra-messaging-go?filter=v*&label=Go&color=00ADD8)](https://pkg.go.dev/github.com/snodra/snodra-messaging-go)
 [![Python](https://img.shields.io/pypi/v/snodra-messaging?label=Python&color=3776AB)](https://pypi.org/project/snodra-messaging/)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](https://github.com/snodra/snodra-server/blob/main/LICENSE)
@@ -76,7 +76,7 @@ libraries give every service the same delivery, retry and saga semantics.
 |---|---|---|---|
 | **[Snodra Server](https://github.com/snodra/snodra-server)** | The stateless gRPC router, dashboard and control plane | Rust, tonic | `docker run -p 7000:7000 -p 7001:7001 -e SNODRA_SERVER_CATALOG=off snodra/snodra-server:0.7.0` |
 | **[snodra-messaging](https://github.com/snodra/snodra-messaging)** | Spring Boot starter: buses, handlers, outbox, sagas, testing kits | Kotlin, Spring Boot 4 | [`com.damoreira.snodra:snodra-messaging`](https://central.sonatype.com/artifact/com.damoreira.snodra/snodra-messaging) |
-| **[snodra-messaging-rs](https://github.com/snodra/snodra-messaging-rs)** | One builder for the hub client, event store, outbox and handlers | Rust | [`snodra-messaging-rs`](https://crates.io/crates/snodra-messaging-rs) |
+| **[snodra-messaging-rs](https://github.com/snodra/snodra-messaging-rs)** | One builder for the hub client, event store, outbox and handlers, declaring message contracts to the server's schema catalogue | Rust | [`snodra-messaging`](https://crates.io/crates/snodra-messaging) |
 | **[snodra-messaging-python](https://github.com/snodra/snodra-messaging-python)** | asyncio client with processors, control, dead letters, sagas and external calls, at feature level 4, declaring message contracts to the server's schema catalogue | Python | [latest release](https://pypi.org/project/snodra-messaging/) |
 | **[snodra-messaging-go](https://github.com/snodra/snodra-messaging-go)** | Go client with processors, control, dead letters, sagas and external calls, at feature level 4, declaring message contracts to the server's schema catalogue | Go | [latest release](https://github.com/snodra/snodra-messaging-go/releases/latest) |
 | **[snodra-event-browser](https://github.com/snodra/snodra-event-browser)** | Read-only event browser add-on for the dashboard | Rust | `docker run snodra/snodra-event-browser:0.3.3` |
@@ -113,9 +113,9 @@ dependencies {
 **Rust**
 
 ```sh
-cargo add snodra-messaging-rs@0.8
-cargo add snodra-messaging-kafka@0.8        # or snodra-messaging-rabbitmq
-cargo add snodra-messaging-mongo@0.8        # or snodra-messaging-sqlx with a database feature
+cargo add snodra-messaging@0.12
+cargo add snodra-messaging-kafka@0.12       # or snodra-messaging-rabbitmq
+cargo add snodra-messaging-mongo@0.12       # or snodra-messaging-sqlx with a database feature
 ```
 
 **Go**
