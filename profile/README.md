@@ -74,7 +74,7 @@ libraries give every service the same delivery, retry and saga semantics.
 
 | Project | What it is | Stack | Get it |
 |---|---|---|---|
-| **[Snodra Server](https://github.com/snodra/snodra-server)** | The stateless gRPC router, dashboard and control plane | Rust, tonic | `docker run -p 7000:7000 -p 7001:7001 -e SNODRA_SERVER_CATALOG=off snodra/snodra-server:0.7.0` |
+| **[Snodra Server](https://github.com/snodra/snodra-server)** | The stateless gRPC router, dashboard and control plane | Rust, tonic | `docker run -p 7000:7000 -p 7001:7001 snodra/snodra-server:0.8.0` |
 | **[snodra-messaging](https://github.com/snodra/snodra-messaging)** | Spring Boot starter: buses, handlers, outbox, sagas, testing kits | Kotlin, Spring Boot 4 | [`com.damoreira.snodra:snodra-messaging`](https://central.sonatype.com/artifact/com.damoreira.snodra/snodra-messaging) |
 | **[snodra-messaging-rs](https://github.com/snodra/snodra-messaging-rs)** | One builder for the hub client, event store, outbox and handlers, declaring message contracts to the server's schema catalogue | Rust | [`snodra-messaging`](https://crates.io/crates/snodra-messaging) |
 | **[snodra-messaging-python](https://github.com/snodra/snodra-messaging-python)** | asyncio client with processors, control, dead letters, sagas and external calls, at feature level 4, declaring message contracts to the server's schema catalogue | Python | [latest release](https://pypi.org/project/snodra-messaging/) |
@@ -88,12 +88,15 @@ libraries give every service the same delivery, retry and saga semantics.
 Run the server. It keeps no state, so this is safe to start on any machine:
 
 ```sh
-docker run --rm -p 7000:7000 -p 7001:7001 -e SNODRA_SERVER_CATALOG=off snodra/snodra-server:0.7.0
+docker run --rm -p 7000:7000 -p 7001:7001 snodra/snodra-server:0.8.0
 ```
 
-gRPC is on `7000` and the dashboard on <http://localhost:7001/ui/>. `SNODRA_SERVER_CATALOG=off` is there because
-server 0.7 keeps a schema catalogue by default and refuses services that declare no contracts, which the released
-client libraries do not yet (the Go client already does: with it, run server 0.8 or later without the setting). With no configuration the server
+gRPC is on `7000` and the dashboard on <http://localhost:7001/ui/>. The server keeps a schema catalogue by default and
+refuses a service that declares no contracts; every official library declares them (Kotlin from 0.8.0, Rust and Python
+from 0.10.0, Go from 0.9.0; use the latest release of each), so there is nothing to switch off. A service on an earlier
+release needs `-e SNODRA_SERVER_CATALOG=off` until you upgrade it. Services in different languages that serve one type
+must declare the same checked-in schema for it ([Message contracts](https://snodra.damoreira.com/docs/library-authors/contracts/#services-in-different-languages)).
+With no configuration the server
 accepts anonymous clients; production settings, TLS and ACLs are in the
 [server reference](https://snodra.damoreira.com/docs/server/).
 
@@ -103,10 +106,10 @@ Add the client that matches your service.
 
 ```kotlin
 dependencies {
-    implementation("com.damoreira.snodra:snodra-messaging:0.6.1")
-    implementation("com.damoreira.snodra:snodra-messaging-kafka:0.6.1")   // or -rabbitmq
-    implementation("com.damoreira.snodra:snodra-messaging-mongo:0.6.1")   // or -jdbc
-    testImplementation("com.damoreira.snodra:snodra-messaging-test:0.6.1")
+    implementation("com.damoreira.snodra:snodra-messaging:0.10.+")
+    implementation("com.damoreira.snodra:snodra-messaging-kafka:0.10.+")   // or -rabbitmq
+    implementation("com.damoreira.snodra:snodra-messaging-mongo:0.10.+")   // or -jdbc
+    testImplementation("com.damoreira.snodra:snodra-messaging-test:0.10.+")
 }
 ```
 
@@ -121,17 +124,17 @@ cargo add snodra-messaging-mongo@0.12       # or snodra-messaging-sqlx with a da
 **Go**
 
 ```sh
-go get github.com/snodra/snodra-messaging-go@latest
-go get github.com/snodra/snodra-messaging-go/kafka@latest      # or /rabbitmq
-go get github.com/snodra/snodra-messaging-go/mongo@latest      # or /sql
+go get github.com/snodra/snodra-messaging-go@v0.12
+go get github.com/snodra/snodra-messaging-go/kafka@v0.12      # or /rabbitmq
+go get github.com/snodra/snodra-messaging-go/mongo@v0.12      # or /sql
 ```
 
 **Python**
 
 ```sh
-pip install snodra-messaging
-pip install snodra-messaging-kafka      # or snodra-messaging-rabbitmq
-pip install snodra-messaging-mongo      # or snodra-messaging-sql
+pip install 'snodra-messaging~=0.12.0'
+pip install 'snodra-messaging-kafka~=0.12.0'      # or snodra-messaging-rabbitmq
+pip install 'snodra-messaging-mongo~=0.12.0'      # or snodra-messaging-sql
 ```
 
 Then take the shortest path from a running server to a registered handler:
