@@ -106,10 +106,10 @@ Add the client that matches your service.
 
 ```kotlin
 dependencies {
-    implementation("com.damoreira.snodra:snodra-messaging:0.10.+")
-    implementation("com.damoreira.snodra:snodra-messaging-kafka:0.10.+")   // or -rabbitmq
-    implementation("com.damoreira.snodra:snodra-messaging-mongo:0.10.+")   // or -jdbc
-    testImplementation("com.damoreira.snodra:snodra-messaging-test:0.10.+")
+    implementation("com.damoreira.snodra:snodra-messaging:0.11.+")
+    implementation("com.damoreira.snodra:snodra-messaging-kafka:0.11.+")   // or -rabbitmq
+    implementation("com.damoreira.snodra:snodra-messaging-mongo:0.11.+")   // or -jdbc
+    testImplementation("com.damoreira.snodra:snodra-messaging-test:0.11.+")
 }
 ```
 
