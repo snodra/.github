@@ -116,25 +116,25 @@ dependencies {
 **Rust**
 
 ```sh
-cargo add snodra-messaging@0.12
-cargo add snodra-messaging-kafka@0.12       # or snodra-messaging-rabbitmq
-cargo add snodra-messaging-mongo@0.12       # or snodra-messaging-sqlx with a database feature
+cargo add snodra-messaging@0.14
+cargo add snodra-messaging-kafka@0.14       # or snodra-messaging-rabbitmq
+cargo add snodra-messaging-mongo@0.14       # or snodra-messaging-sqlx with a database feature
 ```
 
 **Go**
 
 ```sh
-go get github.com/snodra/snodra-messaging-go@v0.12
-go get github.com/snodra/snodra-messaging-go/kafka@v0.12      # or /rabbitmq
-go get github.com/snodra/snodra-messaging-go/mongo@v0.12      # or /sql
+go get github.com/snodra/snodra-messaging-go@v0.20
+go get github.com/snodra/snodra-messaging-go/kafka@v0.20      # or /rabbitmq
+go get github.com/snodra/snodra-messaging-go/mongo@v0.20      # or /sql
 ```
 
 **Python**
 
 ```sh
-pip install 'snodra-messaging~=0.12.0'
-pip install 'snodra-messaging-kafka~=0.12.0'      # or snodra-messaging-rabbitmq
-pip install 'snodra-messaging-mongo~=0.12.0'      # or snodra-messaging-sql
+pip install 'snodra-messaging~=0.17.0'
+pip install 'snodra-messaging-kafka~=0.17.0'      # or snodra-messaging-rabbitmq
+pip install 'snodra-messaging-mongo~=0.17.0'      # or snodra-messaging-sql
 ```
 
 Then take the shortest path from a running server to a registered handler:
