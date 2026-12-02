@@ -124,9 +124,9 @@ cargo add snodra-messaging-mongo@0.14       # or snodra-messaging-sqlx with a da
 **Go**
 
 ```sh
-go get github.com/snodra/snodra-messaging-go@v0.21
-go get github.com/snodra/snodra-messaging-go/kafka@v0.21      # or /rabbitmq
-go get github.com/snodra/snodra-messaging-go/mongo@v0.21      # or /sql
+go get github.com/snodra/snodra-messaging-go@v0.22
+go get github.com/snodra/snodra-messaging-go/kafka@v0.22      # or /rabbitmq
+go get github.com/snodra/snodra-messaging-go/mongo@v0.22      # or /sql
 ```
 
 **Python**
