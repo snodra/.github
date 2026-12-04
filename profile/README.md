@@ -132,9 +132,9 @@ go get github.com/snodra/snodra-messaging-go/mongo@v0.22      # or /sql
 **Python**
 
 ```sh
-pip install 'snodra-messaging~=0.19.0'
-pip install 'snodra-messaging-kafka~=0.19.0'      # or snodra-messaging-rabbitmq
-pip install 'snodra-messaging-mongo~=0.19.0'      # or snodra-messaging-sql
+pip install 'snodra-messaging~=0.20.0'
+pip install 'snodra-messaging-kafka~=0.20.0'      # or snodra-messaging-rabbitmq
+pip install 'snodra-messaging-mongo~=0.20.0'      # or snodra-messaging-sql
 ```
 
 Then take the shortest path from a running server to a registered handler:
