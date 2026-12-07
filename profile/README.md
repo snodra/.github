@@ -64,7 +64,8 @@ libraries give every service the same delivery, retry and saga semantics.
   MySQL for the outbox, markers, dead letters and saga state. One event store and one message store per
   service, selected by an add-on.
 - **One protocol, many languages.** The Kotlin, Rust, Go and Python clients are interchangeable in front
-  of the server and on the event store. The [conformance suite](https://github.com/snodra/snodra-conformance)
+  of the server and on the event store; the TypeScript client joins them in front of the server at feature
+  level 1. The [conformance suite](https://github.com/snodra/snodra-conformance)
   proves it, check by check, against a real server and fake hubs.
 - **Production pieces included.** Static token, OAuth2/OIDC JWT and mTLS authentication with per-service
   ACLs, multi-server routing without server-to-server traffic, OTLP metrics, health probes and a
@@ -74,11 +75,12 @@ libraries give every service the same delivery, retry and saga semantics.
 
 | Project | What it is | Stack | Get it |
 |---|---|---|---|
-| **[Snodra Server](https://github.com/snodra/snodra-server)** | The stateless gRPC router, dashboard and control plane | Rust, tonic | `docker run -p 7000:7000 -p 7001:7001 snodra/snodra-server:0.8.0` |
+| **[Snodra Server](https://github.com/snodra/snodra-server)** | The stateless gRPC router, dashboard and control plane | Rust, tonic | `docker run -p 7000:7000 -p 7001:7001 snodra/snodra-server:0.8.1` |
 | **[snodra-messaging](https://github.com/snodra/snodra-messaging)** | Spring Boot starter: buses, handlers, outbox, sagas, testing kits | Kotlin, Spring Boot 4 | [`com.damoreira.snodra:snodra-messaging`](https://central.sonatype.com/artifact/com.damoreira.snodra/snodra-messaging) |
 | **[snodra-messaging-rs](https://github.com/snodra/snodra-messaging-rs)** | One builder for the hub client, event store, outbox and handlers, declaring message contracts to the server's schema catalogue | Rust | [`snodra-messaging`](https://crates.io/crates/snodra-messaging) |
 | **[snodra-messaging-python](https://github.com/snodra/snodra-messaging-python)** | asyncio client with processors, control, dead letters, sagas and external calls, at feature level 4, declaring message contracts to the server's schema catalogue | Python | [latest release](https://pypi.org/project/snodra-messaging/) |
 | **[snodra-messaging-go](https://github.com/snodra/snodra-messaging-go)** | Go client with processors, control, dead letters, sagas and external calls, at feature level 4, declaring message contracts to the server's schema catalogue | Go | [latest release](https://github.com/snodra/snodra-messaging-go/releases/latest) |
+| **[snodra-messaging-ts](https://github.com/snodra/snodra-messaging-ts)** | TypeScript client at feature level 1: commands, queries in every mode, credentials, several hubs and message contracts. Source only, not on npm yet | TypeScript, Node 24 | [source](https://github.com/snodra/snodra-messaging-ts) |
 | **[snodra-event-browser](https://github.com/snodra/snodra-event-browser)** | Read-only event browser add-on for the dashboard | Rust | `docker run snodra/snodra-event-browser:0.4.0` |
 | **[snodra-conformance](https://github.com/snodra/snodra-conformance)** | The protocol conformance runner and reference service | Rust | `cargo run -p snodra-conformance` |
 | **[snodra-site](https://github.com/snodra/snodra-site)** | The documentation portal behind `snodra.damoreira.com` | Astro Starlight | [snodra.damoreira.com](https://snodra.damoreira.com/docs/) |
@@ -88,7 +90,7 @@ libraries give every service the same delivery, retry and saga semantics.
 Run the server. It keeps no state, so this is safe to start on any machine:
 
 ```sh
-docker run --rm -p 7000:7000 -p 7001:7001 snodra/snodra-server:0.8.0
+docker run --rm -p 7000:7000 -p 7001:7001 snodra/snodra-server:0.8.1
 ```
 
 gRPC is on `7000` and the dashboard on <http://localhost:7001/ui/>. The server keeps a schema catalogue by default and
@@ -137,6 +139,15 @@ pip install 'snodra-messaging-kafka~=0.21.0'      # or snodra-messaging-rabbitmq
 pip install 'snodra-messaging-mongo~=0.21.0'      # or snodra-messaging-sql
 ```
 
+**TypeScript**
+
+The TypeScript library is at feature level 1 and is not on npm yet; build it from its workspace:
+
+```sh
+git clone https://github.com/snodra/snodra-messaging-ts
+cd snodra-messaging-ts && npm ci && npm run build
+```
+
 Then take the shortest path from a running server to a registered handler:
 [Your first service](https://snodra.damoreira.com/docs/getting-started/first-service/). The
 [installation guide](https://snodra.damoreira.com/docs/getting-started/installation/) has every artifact,
@@ -146,7 +157,9 @@ crate and database feature.
 
 A Snodra service registers the command and query types it handles and opens one long-lived stream.
 Any language can implement that protocol — the Kotlin, Rust, Go and Python libraries already do, all
-four at **feature level 4**. The [conformance runner](https://github.com/snodra/snodra-conformance)
+four at **feature level 4**, and the TypeScript library at **feature level 1** (commands, queries,
+credentials, several hubs and message contracts; source only until its first release). The
+[conformance runner](https://github.com/snodra/snodra-conformance)
 proves level 1 against a real server and fake hubs, with **PASS**, **FAIL**, **SKIPPED** and
 **NOT IMPLEMENTED** per check id; the libraries' own event-store and message-store kits prove levels 2
 to 4, from the outbox and processed-event markers through processors, control, reset/replay and dead
@@ -165,6 +178,7 @@ claims is a first-class member of the suite, whichever language it is written in
 | [Rust library](https://snodra.damoreira.com/docs/messaging/rust/) | Quick start, configuration, API, testing and add-ons |
 | [Go library](https://snodra.damoreira.com/docs/messaging/go/) | Quick start, configuration, API, testing and add-ons at feature level 4 |
 | [Python library](https://snodra.damoreira.com/docs/messaging/python/) | Quick start, configuration, API, testing and add-ons at feature level 4 |
+| [TypeScript library](https://github.com/snodra/snodra-messaging-ts) | The source-only client at feature level 1: the `App`, its handlers, its settings and its conformance run |
 | [Add-ons](https://snodra.damoreira.com/docs/add-ons/) | Kafka, RabbitMQ Streams, MongoDB and SQL stores |
 | [Operations](https://snodra.damoreira.com/docs/operations/) | Upgrades, deployment and observability |
 | [Examples](https://snodra.damoreira.com/docs/examples/) | A working multi-service system with the sandbox |
