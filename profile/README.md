@@ -82,7 +82,7 @@ libraries give every service the same delivery, retry and saga semantics.
 | **[snodra-messaging-rs](https://github.com/snodra/snodra-messaging-rs)** | One builder for the hub client, event store, outbox and handlers, declaring message contracts to the server's schema catalogue | Rust | [`snodra-messaging`](https://crates.io/crates/snodra-messaging) |
 | **[snodra-messaging-python](https://github.com/snodra/snodra-messaging-python)** | asyncio client with processors, control, dead letters, sagas and external calls, at feature level 4, declaring message contracts to the server's schema catalogue | Python | [latest release](https://pypi.org/project/snodra-messaging/) |
 | **[snodra-messaging-go](https://github.com/snodra/snodra-messaging-go)** | Go client with processors, control, dead letters, sagas and external calls, at feature level 4, declaring message contracts to the server's schema catalogue | Go | [latest release](https://github.com/snodra/snodra-messaging-go/releases/latest) |
-| **[snodra-messaging-ts](https://github.com/snodra/snodra-messaging-ts)** | TypeScript client claiming feature level 1 and implementing level 2: commands, queries in every mode, credentials, several hubs, message and event contracts, and events through the outbox and the relay | TypeScript, Node 24 | [`snodra-messaging@0.1.1`](https://www.npmjs.com/package/snodra-messaging) |
+| **[snodra-messaging-ts](https://github.com/snodra/snodra-messaging-ts)** | TypeScript client claiming feature level 1 and implementing level 2: commands, queries in every mode, credentials, several hubs, message and event contracts, and events through the outbox and the relay | TypeScript, Node 24 | [`snodra-messaging@0.2.0`](https://www.npmjs.com/package/snodra-messaging) |
 | **[snodra-event-browser](https://github.com/snodra/snodra-event-browser)** | Read-only event browser add-on for the dashboard | Rust | `docker run snodra/snodra-event-browser:0.4.0` |
 | **[snodra-conformance](https://github.com/snodra/snodra-conformance)** | The protocol conformance runner and reference service | Rust | `cargo run -p snodra-conformance` |
 | **[snodra-site](https://github.com/snodra/snodra-site)** | The documentation portal behind `snodra.damoreira.com` | Astro Starlight | [snodra.damoreira.com](https://snodra.damoreira.com/docs/) |
@@ -146,8 +146,8 @@ pip install 'snodra-messaging-mongo~=0.21.0'      # or snodra-messaging-sql
 The TypeScript library claims feature level 1 and implements level 2, and is on npm:
 
 ```sh
-npm install snodra-messaging@0.1.1
-npm install snodra-messaging-observability@0.1.1   # optional: OpenTelemetry
+npm install snodra-messaging@0.2.0
+npm install snodra-messaging-observability@0.2.0   # optional: OpenTelemetry
 ```
 
 Its four store add-ons (Kafka, RabbitMQ Streams, SQL, MongoDB) are in its workspace and not published yet, so a
