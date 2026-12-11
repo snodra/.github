@@ -173,8 +173,9 @@ credentials, several hubs, message and event contracts, and events through the o
 and fake hubs, with **PASS**, **FAIL**, **SKIPPED** and **NOT IMPLEMENTED** per check id; the
 libraries' own event-store and message-store kits prove levels 2 to 4, from the outbox and
 processed-event markers through processors, control, reset/replay and dead letters to sagas, deadlines
-and idempotent external calls (the TypeScript kits cover levels 2 and 3, proved on Kafka, RabbitMQ Streams,
-PostgreSQL, MySQL and MongoDB), and the cross-language interop
+and idempotent external calls (the TypeScript kits prove levels 2 and 3 on Kafka, RabbitMQ Streams,
+PostgreSQL, MySQL and MongoDB; on `main`, the in-memory message store also passes all 28 checks through level 4),
+and the cross-language interop
 harness continues one saga across languages on shared stores and reads one event store from every
 language, the TypeScript probe included at level 3. A client that passes the feature levels it claims is a first-class member of the suite,
 whichever language it is written in.
