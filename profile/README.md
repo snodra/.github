@@ -177,7 +177,7 @@ and idempotent external calls (the TypeScript kits prove levels 2 and 3 on Kafka
 PostgreSQL, MySQL and MongoDB; on `main`, the in-memory, SQL and MongoDB message stores also pass all 28 checks through level 4),
 and the cross-language interop
 harness continues one saga across languages on shared stores and reads one event store from every
-language, the TypeScript probe included at level 3. A client that passes the feature levels it claims is a first-class member of the suite,
+language, the TypeScript probe included at level 3 (and, on `main`, at level 4). A client that passes the feature levels it claims is a first-class member of the suite,
 whichever language it is written in.
 
 ## Documentation
