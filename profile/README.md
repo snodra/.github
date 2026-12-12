@@ -174,7 +174,7 @@ and fake hubs, with **PASS**, **FAIL**, **SKIPPED** and **NOT IMPLEMENTED** per 
 libraries' own event-store and message-store kits prove levels 2 to 4, from the outbox and
 processed-event markers through processors, control, reset/replay and dead letters to sagas, deadlines
 and idempotent external calls (the TypeScript kits prove levels 2 and 3 on Kafka, RabbitMQ Streams,
-PostgreSQL, MySQL and MongoDB; on `main`, the in-memory and SQL message stores also pass all 28 checks through level 4),
+PostgreSQL, MySQL and MongoDB; on `main`, the in-memory, SQL and MongoDB message stores also pass all 28 checks through level 4),
 and the cross-language interop
 harness continues one saga across languages on shared stores and reads one event store from every
 language, the TypeScript probe included at level 3. A client that passes the feature levels it claims is a first-class member of the suite,
