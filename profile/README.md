@@ -171,7 +171,7 @@ do, all five at **feature level 4**. The
 and fake hubs, with **PASS**, **FAIL**, **SKIPPED** and **NOT IMPLEMENTED** per check id; the
 libraries' own event-store and message-store kits prove levels 2 to 4, from the outbox and
 processed-event markers through processors, control, reset/replay and dead letters to sagas, deadlines
-and idempotent external calls (the TypeScript message stores pass all 28 checks through level 4 on PostgreSQL,
+and idempotent external calls (the TypeScript message stores pass all 30 checks through level 4 on PostgreSQL,
 MySQL and MongoDB), and the cross-language interop
 harness continues one saga across languages on shared stores and reads one event store from every
 language, the TypeScript probe included at level 4. A client that passes the feature levels it claims is a first-class member of the suite,
