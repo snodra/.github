@@ -109,35 +109,35 @@ Add the client that matches your service.
 
 ```kotlin
 dependencies {
-    implementation("com.damoreira.snodra:snodra-messaging:0.11.+")
-    implementation("com.damoreira.snodra:snodra-messaging-kafka:0.11.+")   // or -rabbitmq
-    implementation("com.damoreira.snodra:snodra-messaging-mongo:0.11.+")   // or -jdbc
-    testImplementation("com.damoreira.snodra:snodra-messaging-test:0.11.+")
+    implementation("com.damoreira.snodra:snodra-messaging:0.13.+")
+    implementation("com.damoreira.snodra:snodra-messaging-kafka:0.13.+")   // or -rabbitmq
+    implementation("com.damoreira.snodra:snodra-messaging-mongo:0.13.+")   // or -jdbc
+    testImplementation("com.damoreira.snodra:snodra-messaging-test:0.13.+")
 }
 ```
 
 **Rust**
 
 ```sh
-cargo add snodra-messaging@0.16
-cargo add snodra-messaging-kafka@0.16       # or snodra-messaging-rabbitmq
-cargo add snodra-messaging-mongo@0.16       # or snodra-messaging-sqlx with a database feature
+cargo add snodra-messaging@0.17
+cargo add snodra-messaging-kafka@0.17       # or snodra-messaging-rabbitmq
+cargo add snodra-messaging-mongo@0.17       # or snodra-messaging-sqlx with a database feature
 ```
 
 **Go**
 
 ```sh
-go get github.com/snodra/snodra-messaging-go@v0.22
-go get github.com/snodra/snodra-messaging-go/kafka@v0.22      # or /rabbitmq
-go get github.com/snodra/snodra-messaging-go/mongo@v0.22      # or /sql
+go get github.com/snodra/snodra-messaging-go@v0.24.0
+go get github.com/snodra/snodra-messaging-go/kafka@v0.24.0      # or /rabbitmq
+go get github.com/snodra/snodra-messaging-go/mongo@v0.24.0      # or /sql
 ```
 
 **Python**
 
 ```sh
-pip install 'snodra-messaging~=0.21.0'
-pip install 'snodra-messaging-kafka~=0.21.0'      # or snodra-messaging-rabbitmq
-pip install 'snodra-messaging-mongo~=0.21.0'      # or snodra-messaging-sql
+pip install 'snodra-messaging~=0.22.1'
+pip install 'snodra-messaging-kafka~=0.22.1'      # or snodra-messaging-rabbitmq
+pip install 'snodra-messaging-mongo~=0.22.1'      # or snodra-messaging-sql
 ```
 
 **TypeScript**
