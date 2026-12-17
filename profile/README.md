@@ -127,17 +127,17 @@ cargo add snodra-messaging-mongo@0.17       # or snodra-messaging-sqlx with a da
 **Go**
 
 ```sh
-go get github.com/snodra/snodra-messaging-go@v0.24.0
-go get github.com/snodra/snodra-messaging-go/kafka@v0.24.0      # or /rabbitmq
-go get github.com/snodra/snodra-messaging-go/mongo@v0.24.0      # or /sql
+go get github.com/snodra/snodra-messaging-go@v0.24.1
+go get github.com/snodra/snodra-messaging-go/kafka@v0.24.1      # or /rabbitmq
+go get github.com/snodra/snodra-messaging-go/mongo@v0.24.1      # or /sql
 ```
 
 **Python**
 
 ```sh
-pip install 'snodra-messaging~=0.22.1'
-pip install 'snodra-messaging-kafka~=0.22.1'      # or snodra-messaging-rabbitmq
-pip install 'snodra-messaging-mongo~=0.22.1'      # or snodra-messaging-sql
+pip install 'snodra-messaging~=0.22.2'
+pip install 'snodra-messaging-kafka~=0.22.2'      # or snodra-messaging-rabbitmq
+pip install 'snodra-messaging-mongo~=0.22.2'      # or snodra-messaging-sql
 ```
 
 **TypeScript**
