@@ -81,7 +81,7 @@ libraries give every service the same delivery, retry and saga semantics.
 | **[snodra-messaging-rs](https://github.com/snodra/snodra-messaging-rs)** | One builder for the hub client, event store, outbox and handlers, declaring message contracts to the server's schema catalogue | Rust | [`snodra-messaging`](https://crates.io/crates/snodra-messaging) |
 | **[snodra-messaging-python](https://github.com/snodra/snodra-messaging-python)** | asyncio client with processors, control, dead letters, sagas and external calls, at feature level 4, declaring message contracts to the server's schema catalogue | Python | [latest release](https://pypi.org/project/snodra-messaging/) |
 | **[snodra-messaging-go](https://github.com/snodra/snodra-messaging-go)** | Go client with processors, control, dead letters, sagas and external calls, at feature level 4, declaring message contracts to the server's schema catalogue | Go | [latest release](https://github.com/snodra/snodra-messaging-go/releases/latest) |
-| **[snodra-messaging-ts](https://github.com/snodra/snodra-messaging-ts)** | TypeScript client with processors, control, dead letters, sagas and external calls, at feature level 4, with the four store add-ons, declaring message contracts to the server's schema catalogue | TypeScript, Node 24 | [`snodra-messaging@0.4.0`](https://www.npmjs.com/package/snodra-messaging) |
+| **[snodra-messaging-ts](https://github.com/snodra/snodra-messaging-ts)** | TypeScript client with processors, control, dead letters, sagas and external calls, at feature level 4, with the four store add-ons, declaring message contracts to the server's schema catalogue | TypeScript, Node 24 | [`snodra-messaging@0.5.0`](https://www.npmjs.com/package/snodra-messaging) |
 | **[snodra-event-browser](https://github.com/snodra/snodra-event-browser)** | Read-only event browser add-on for the dashboard | Rust | `docker run snodra/snodra-event-browser:0.5.0` |
 | **[snodra-conformance](https://github.com/snodra/snodra-conformance)** | The protocol conformance runner and reference service | Rust | `cargo run -p snodra-conformance` |
 | **[snodra-site](https://github.com/snodra/snodra-site)** | The documentation portal behind `snodra.damoreira.com` | Astro Starlight | [snodra.damoreira.com](https://snodra.damoreira.com/docs/) |
@@ -145,17 +145,17 @@ pip install 'snodra-messaging-mongo~=0.22.1'      # or snodra-messaging-sql
 The TypeScript library is at feature level 4 and is on npm:
 
 ```sh
-npm install snodra-messaging@0.4.0
-npm install snodra-messaging-observability@0.4.0   # optional: OpenTelemetry
+npm install snodra-messaging@0.5.0
+npm install snodra-messaging-observability@0.5.0   # optional: OpenTelemetry
 
 # one event store and one message store, chosen from:
-npm install snodra-messaging-kafka@0.4.0      # Kafka event store
-npm install snodra-messaging-rabbitmq@0.4.0   # RabbitMQ Streams event store
-npm install snodra-messaging-sql@0.4.0        # PostgreSQL and MySQL message store
-npm install snodra-messaging-mongo@0.4.0      # MongoDB message store
+npm install snodra-messaging-kafka@0.5.0      # Kafka event store
+npm install snodra-messaging-rabbitmq@0.5.0   # RabbitMQ Streams event store
+npm install snodra-messaging-sql@0.5.0        # PostgreSQL and MySQL message store
+npm install snodra-messaging-mongo@0.5.0      # MongoDB message store
 ```
 
-All six packages are at `0.4.0`; each add-on depends on `snodra-messaging@0.4.0`.
+All six packages are at `0.5.0`; each add-on depends on `snodra-messaging@0.5.0`.
 
 Then take the shortest path from a running server to a registered handler:
 [Your first service](https://snodra.damoreira.com/docs/getting-started/first-service/). The
