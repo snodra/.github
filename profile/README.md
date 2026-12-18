@@ -65,7 +65,8 @@ libraries give every service the same delivery, retry and saga semantics.
   MySQL for the outbox, markers, dead letters and saga state. One event store and one message store per
   service, selected by an add-on.
 - **One protocol, many languages.** The Kotlin, Rust, Go, Python and TypeScript clients are interchangeable in
-  front of the server and on the event store, all five at feature level 4. The
+  front of the server and on the event store: commands and queries, events, processors and sagas, the same delivery,
+  retry and saga semantics. The
   [conformance suite](https://github.com/snodra/snodra-conformance)
   proves it, check by check, against a real server and fake hubs.
 - **Production pieces included.** Static token, OAuth2/OIDC JWT and mTLS authentication with per-service
@@ -77,11 +78,11 @@ libraries give every service the same delivery, retry and saga semantics.
 | Project | What it is | Stack | Get it |
 |---|---|---|---|
 | **[Snodra Server](https://github.com/snodra/snodra-server)** | The stateless gRPC router, dashboard and control plane | Rust, tonic | `docker run -p 7000:7000 -p 7001:7001 snodra/snodra-server:0.8.1` |
-| **[snodra-messaging](https://github.com/snodra/snodra-messaging)** | Spring Boot starter: buses, handlers, outbox, sagas, testing kits | Kotlin, Spring Boot 4 | [`com.damoreira.snodra:snodra-messaging`](https://central.sonatype.com/artifact/com.damoreira.snodra/snodra-messaging) |
+| **[snodra-messaging](https://github.com/snodra/snodra-messaging)** | Spring Boot starter: buses, handlers, outbox, sagas, testing kits | Kotlin, Spring Boot 4 | [`snodra-messaging`](https://central.sonatype.com/artifact/com.damoreira.snodra/snodra-messaging) |
 | **[snodra-messaging-rs](https://github.com/snodra/snodra-messaging-rs)** | One builder for the hub client, event store, outbox and handlers, declaring message contracts to the server's schema catalogue | Rust | [`snodra-messaging`](https://crates.io/crates/snodra-messaging) |
-| **[snodra-messaging-python](https://github.com/snodra/snodra-messaging-python)** | asyncio client with processors, control, dead letters, sagas and external calls, at feature level 4, declaring message contracts to the server's schema catalogue | Python | [latest release](https://pypi.org/project/snodra-messaging/) |
-| **[snodra-messaging-go](https://github.com/snodra/snodra-messaging-go)** | Go client with processors, control, dead letters, sagas and external calls, at feature level 4, declaring message contracts to the server's schema catalogue | Go | [latest release](https://github.com/snodra/snodra-messaging-go/releases/latest) |
-| **[snodra-messaging-ts](https://github.com/snodra/snodra-messaging-ts)** | TypeScript client with processors, control, dead letters, sagas and external calls, at feature level 4, with the four store add-ons, declaring message contracts to the server's schema catalogue | TypeScript, Node 24 | [`snodra-messaging@0.5.0`](https://www.npmjs.com/package/snodra-messaging) |
+| **[snodra-messaging-go](https://github.com/snodra/snodra-messaging-go)** | Go client: handlers, buses, outbox, sagas, testing kits, declaring message contracts to the server's schema catalogue | Go | [`snodra-messaging`](https://pkg.go.dev/github.com/snodra/snodra-messaging-go) |
+| **[snodra-messaging-python](https://github.com/snodra/snodra-messaging-python)** | asyncio client: processors, control, dead letters, sagas, declaring message contracts to the server's schema catalogue | Python | [`snodra-messaging`](https://pypi.org/project/snodra-messaging/) |
+| **[snodra-messaging-ts](https://github.com/snodra/snodra-messaging-ts)** | TypeScript client: handlers, buses, outbox, sagas, testing kits, with the four store add-ons, declaring message contracts to the server's schema catalogue | TypeScript, Node 24 | [`snodra-messaging`](https://www.npmjs.com/package/snodra-messaging) |
 | **[snodra-event-browser](https://github.com/snodra/snodra-event-browser)** | Read-only event browser add-on for the dashboard | Rust | `docker run snodra/snodra-event-browser:0.5.0` |
 | **[snodra-conformance](https://github.com/snodra/snodra-conformance)** | The protocol conformance runner and reference service | Rust | `cargo run -p snodra-conformance` |
 | **[snodra-site](https://github.com/snodra/snodra-site)** | The documentation portal behind `snodra.damoreira.com` | Astro Starlight | [snodra.damoreira.com](https://snodra.damoreira.com/docs/) |
@@ -142,7 +143,8 @@ pip install 'snodra-messaging-mongo~=0.22.2'      # or snodra-messaging-sql
 
 **TypeScript**
 
-The TypeScript library is at feature level 4 and is on npm:
+The TypeScript library is on npm, with commands and queries in every mode, events through the outbox, processors,
+sagas, deadlines and idempotent external calls:
 
 ```sh
 npm install snodra-messaging@0.5.0
@@ -166,15 +168,17 @@ crate and database feature.
 
 A Snodra service registers the command and query types it handles and opens one long-lived stream.
 Any language can implement that protocol — the Kotlin, Rust, Go, Python and TypeScript libraries already
-do, all five at **feature level 4**. The
-[conformance runner](https://github.com/snodra/snodra-conformance) proves level 1 against a real server
+do: commands and queries through the hub, events through the outbox and the event stores, named processors
+with their status, control, reset and replay, dead letters, and sagas, deadlines and idempotent external
+calls. The
+[conformance runner](https://github.com/snodra/snodra-conformance) proves the hub protocol against a real server
 and fake hubs, with **PASS**, **FAIL**, **SKIPPED** and **NOT IMPLEMENTED** per check id; the
-libraries' own event-store and message-store kits prove levels 2 to 4, from the outbox and
+libraries' own event-store and message-store kits prove the stores, from the outbox and
 processed-event markers through processors, control, reset/replay and dead letters to sagas, deadlines
-and idempotent external calls (the TypeScript message stores pass all 30 checks through level 4 on PostgreSQL,
+and idempotent external calls (the TypeScript message stores pass all 30 checks on PostgreSQL,
 MySQL and MongoDB), and the cross-language interop
 harness continues one saga across languages on shared stores and reads one event store from every
-language, the TypeScript probe included at level 4. A client that passes the feature levels it claims is a first-class member of the suite,
+language, the TypeScript probe included. A client that passes the checks of the level it claims is a first-class member of the suite,
 whichever language it is written in.
 
 ## Documentation
@@ -186,9 +190,9 @@ whichever language it is written in.
 | [Server](https://snodra.damoreira.com/docs/server/) | Routing, authentication, settings, dashboard, schema catalogue, topology, processor control, protocol |
 | [Kotlin library](https://snodra.damoreira.com/docs/messaging/kotlin/) | Quick start, configuration, API, testing and modules |
 | [Rust library](https://snodra.damoreira.com/docs/messaging/rust/) | Quick start, configuration, API, testing and add-ons |
-| [Go library](https://snodra.damoreira.com/docs/messaging/go/) | Quick start, configuration, API, testing and add-ons at feature level 4 |
-| [Python library](https://snodra.damoreira.com/docs/messaging/python/) | Quick start, configuration, API, testing and add-ons at feature level 4 |
-| [TypeScript library](https://snodra.damoreira.com/docs/messaging/typescript/) | Quick start, configuration, API, testing and add-ons at feature level 4 |
+| [Go library](https://snodra.damoreira.com/docs/messaging/go/) | Quick start, configuration, API, testing and add-ons |
+| [Python library](https://snodra.damoreira.com/docs/messaging/python/) | Quick start, configuration, API, testing and add-ons |
+| [TypeScript library](https://snodra.damoreira.com/docs/messaging/typescript/) | Quick start, configuration, API, testing and add-ons |
 | [Add-ons](https://snodra.damoreira.com/docs/add-ons/) | Kafka, RabbitMQ Streams, MongoDB and SQL stores |
 | [Operations](https://snodra.damoreira.com/docs/operations/) | Upgrades, deployment and observability |
 | [Examples](https://snodra.damoreira.com/docs/examples/) | A working multi-service system with the sandbox |
