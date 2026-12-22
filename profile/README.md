@@ -84,6 +84,7 @@ libraries give every service the same delivery, retry and saga semantics.
 | **[snodra-messaging-python](https://github.com/snodra/snodra-messaging-python)** | asyncio client: processors, control, dead letters, sagas, declaring message contracts to the server's schema catalogue | Python | [`snodra-messaging`](https://pypi.org/project/snodra-messaging/) |
 | **[snodra-messaging-ts](https://github.com/snodra/snodra-messaging-ts)** | TypeScript client: handlers, buses, outbox, sagas, testing kits, with the four store add-ons, declaring message contracts to the server's schema catalogue | TypeScript, Node 24 | [`snodra-messaging`](https://www.npmjs.com/package/snodra-messaging) |
 | **[snodra-event-browser](https://github.com/snodra/snodra-event-browser)** | Read-only event browser add-on for the dashboard | Rust | `docker run snodra/snodra-event-browser:0.5.0` |
+| **[snodra-examples](https://github.com/snodra/snodra-examples)** | Five example services, one on each official library, in a local sandbox with two hubs, Kafka and a fake partner | Docker Compose | `make up` |
 | **[snodra-conformance](https://github.com/snodra/snodra-conformance)** | The protocol conformance runner and reference service | Rust | `cargo run -p snodra-conformance` |
 | **[snodra-site](https://github.com/snodra/snodra-site)** | The documentation portal behind `snodra.damoreira.com` | Astro Starlight | [snodra.damoreira.com](https://snodra.damoreira.com/docs/) |
 
