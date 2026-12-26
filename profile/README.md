@@ -129,17 +129,17 @@ cargo add snodra-messaging-mongo@0.18       # or snodra-messaging-sqlx with a da
 **Go**
 
 ```sh
-go get github.com/snodra/snodra-messaging-go@v0.25.1
-go get github.com/snodra/snodra-messaging-go/kafka@v0.25.1      # or /rabbitmq
-go get github.com/snodra/snodra-messaging-go/mongo@v0.25.1      # or /sql
+go get github.com/snodra/snodra-messaging-go@v0.25.2
+go get github.com/snodra/snodra-messaging-go/kafka@v0.25.2      # or /rabbitmq
+go get github.com/snodra/snodra-messaging-go/mongo@v0.25.2      # or /sql
 ```
 
 **Python**
 
 ```sh
-pip install 'snodra-messaging~=0.23.1'
-pip install 'snodra-messaging-kafka~=0.23.1'      # or snodra-messaging-rabbitmq
-pip install 'snodra-messaging-mongo~=0.23.1'      # or snodra-messaging-sql
+pip install 'snodra-messaging~=0.23.2'
+pip install 'snodra-messaging-kafka~=0.23.2'      # or snodra-messaging-rabbitmq
+pip install 'snodra-messaging-mongo~=0.23.2'      # or snodra-messaging-sql
 ```
 
 **TypeScript**
@@ -148,17 +148,17 @@ The TypeScript library is on npm, with commands and queries in every mode, event
 sagas, deadlines and idempotent external calls:
 
 ```sh
-npm install snodra-messaging@0.6.0
-npm install snodra-messaging-observability@0.6.0   # optional: OpenTelemetry
+npm install snodra-messaging@0.6.1
+npm install snodra-messaging-observability@0.6.1   # optional: OpenTelemetry
 
 # one event store and one message store, chosen from:
-npm install snodra-messaging-kafka@0.6.0      # Kafka event store
-npm install snodra-messaging-rabbitmq@0.6.0   # RabbitMQ Streams event store
-npm install snodra-messaging-sql@0.6.0        # PostgreSQL and MySQL message store
-npm install snodra-messaging-mongo@0.6.0      # MongoDB message store
+npm install snodra-messaging-kafka@0.6.1      # Kafka event store
+npm install snodra-messaging-rabbitmq@0.6.1   # RabbitMQ Streams event store
+npm install snodra-messaging-sql@0.6.1        # PostgreSQL and MySQL message store
+npm install snodra-messaging-mongo@0.6.1      # MongoDB message store
 ```
 
-All six packages are at `0.6.0`; each add-on depends on `snodra-messaging@0.6.0`.
+All six packages are at `0.6.1`; each add-on depends on `snodra-messaging@0.6.1`.
 
 Then take the shortest path from a running server to a registered handler:
 [Your first service](https://snodra.damoreira.com/docs/getting-started/first-service/). The
