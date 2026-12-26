@@ -137,9 +137,9 @@ go get github.com/snodra/snodra-messaging-go/mongo@v0.25.0      # or /sql
 **Python**
 
 ```sh
-pip install 'snodra-messaging~=0.22.2'
-pip install 'snodra-messaging-kafka~=0.22.2'      # or snodra-messaging-rabbitmq
-pip install 'snodra-messaging-mongo~=0.22.2'      # or snodra-messaging-sql
+pip install 'snodra-messaging~=0.23.0'
+pip install 'snodra-messaging-kafka~=0.23.0'      # or snodra-messaging-rabbitmq
+pip install 'snodra-messaging-mongo~=0.23.0'      # or snodra-messaging-sql
 ```
 
 **TypeScript**
