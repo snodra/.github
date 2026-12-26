@@ -148,17 +148,17 @@ The TypeScript library is on npm, with commands and queries in every mode, event
 sagas, deadlines and idempotent external calls:
 
 ```sh
-npm install snodra-messaging@0.5.0
-npm install snodra-messaging-observability@0.5.0   # optional: OpenTelemetry
+npm install snodra-messaging@0.6.0
+npm install snodra-messaging-observability@0.6.0   # optional: OpenTelemetry
 
 # one event store and one message store, chosen from:
-npm install snodra-messaging-kafka@0.5.0      # Kafka event store
-npm install snodra-messaging-rabbitmq@0.5.0   # RabbitMQ Streams event store
-npm install snodra-messaging-sql@0.5.0        # PostgreSQL and MySQL message store
-npm install snodra-messaging-mongo@0.5.0      # MongoDB message store
+npm install snodra-messaging-kafka@0.6.0      # Kafka event store
+npm install snodra-messaging-rabbitmq@0.6.0   # RabbitMQ Streams event store
+npm install snodra-messaging-sql@0.6.0        # PostgreSQL and MySQL message store
+npm install snodra-messaging-mongo@0.6.0      # MongoDB message store
 ```
 
-All six packages are at `0.5.0`; each add-on depends on `snodra-messaging@0.5.0`.
+All six packages are at `0.6.0`; each add-on depends on `snodra-messaging@0.6.0`.
 
 Then take the shortest path from a running server to a registered handler:
 [Your first service](https://snodra.damoreira.com/docs/getting-started/first-service/). The
