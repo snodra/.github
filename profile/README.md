@@ -121,9 +121,9 @@ dependencies {
 **Rust**
 
 ```sh
-cargo add snodra-messaging@0.17
-cargo add snodra-messaging-kafka@0.17       # or snodra-messaging-rabbitmq
-cargo add snodra-messaging-mongo@0.17       # or snodra-messaging-sqlx with a database feature
+cargo add snodra-messaging@0.18
+cargo add snodra-messaging-kafka@0.18       # or snodra-messaging-rabbitmq
+cargo add snodra-messaging-mongo@0.18       # or snodra-messaging-sqlx with a database feature
 ```
 
 **Go**
