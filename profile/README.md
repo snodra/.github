@@ -77,7 +77,7 @@ libraries give every service the same delivery, retry and saga semantics.
 
 | Project | What it is | Stack | Get it |
 |---|---|---|---|
-| **[Snodra Server](https://github.com/snodra/snodra-server)** | The stateless gRPC router, dashboard and control plane | Rust, tonic | `docker run -p 7000:7000 -p 7001:7001 snodra/snodra-server:0.8.1` |
+| **[Snodra Server](https://github.com/snodra/snodra-server)** | The stateless gRPC router, dashboard and control plane | Rust, tonic | `docker run -p 7000:7000 -p 7001:7001 snodra/snodra-server:0.11.1` |
 | **[snodra-messaging](https://github.com/snodra/snodra-messaging)** | Spring Boot starter: buses, handlers, outbox, sagas, testing kits | Kotlin, Spring Boot 4 | [`snodra-messaging`](https://central.sonatype.com/artifact/com.damoreira.snodra/snodra-messaging) |
 | **[snodra-messaging-rs](https://github.com/snodra/snodra-messaging-rs)** | One builder for the hub client, event store, outbox and handlers, declaring message contracts to the server's schema catalogue | Rust | [`snodra-messaging`](https://crates.io/crates/snodra-messaging) |
 | **[snodra-messaging-go](https://github.com/snodra/snodra-messaging-go)** | Go client: handlers, buses, outbox, sagas, testing kits, declaring message contracts to the server's schema catalogue | Go | [`snodra-messaging`](https://pkg.go.dev/github.com/snodra/snodra-messaging-go) |
@@ -93,7 +93,7 @@ libraries give every service the same delivery, retry and saga semantics.
 Run the server. It keeps no state, so this is safe to start on any machine:
 
 ```sh
-docker run --rm -p 7000:7000 -p 7001:7001 snodra/snodra-server:0.8.1
+docker run --rm -p 7000:7000 -p 7001:7001 snodra/snodra-server:0.11.1
 ```
 
 gRPC is on `7000` and the dashboard on <http://localhost:7001/ui/>. The server keeps a schema catalogue by default and
@@ -111,10 +111,10 @@ Add the client that matches your service.
 
 ```kotlin
 dependencies {
-    implementation("com.damoreira.snodra:snodra-messaging:0.13.+")
-    implementation("com.damoreira.snodra:snodra-messaging-kafka:0.13.+")   // or -rabbitmq
-    implementation("com.damoreira.snodra:snodra-messaging-mongo:0.13.+")   // or -jdbc
-    testImplementation("com.damoreira.snodra:snodra-messaging-test:0.13.+")
+    implementation("com.damoreira.snodra:snodra-messaging:0.14.+")
+    implementation("com.damoreira.snodra:snodra-messaging-kafka:0.14.+")   // or -rabbitmq
+    implementation("com.damoreira.snodra:snodra-messaging-mongo:0.14.+")   // or -jdbc
+    testImplementation("com.damoreira.snodra:snodra-messaging-test:0.14.+")
 }
 ```
 
@@ -129,17 +129,17 @@ cargo add snodra-messaging-mongo@0.18       # or snodra-messaging-sqlx with a da
 **Go**
 
 ```sh
-go get github.com/snodra/snodra-messaging-go@v0.25.0
-go get github.com/snodra/snodra-messaging-go/kafka@v0.25.0      # or /rabbitmq
-go get github.com/snodra/snodra-messaging-go/mongo@v0.25.0      # or /sql
+go get github.com/snodra/snodra-messaging-go@v0.25.1
+go get github.com/snodra/snodra-messaging-go/kafka@v0.25.1      # or /rabbitmq
+go get github.com/snodra/snodra-messaging-go/mongo@v0.25.1      # or /sql
 ```
 
 **Python**
 
 ```sh
-pip install 'snodra-messaging~=0.23.0'
-pip install 'snodra-messaging-kafka~=0.23.0'      # or snodra-messaging-rabbitmq
-pip install 'snodra-messaging-mongo~=0.23.0'      # or snodra-messaging-sql
+pip install 'snodra-messaging~=0.23.1'
+pip install 'snodra-messaging-kafka~=0.23.1'      # or snodra-messaging-rabbitmq
+pip install 'snodra-messaging-mongo~=0.23.1'      # or snodra-messaging-sql
 ```
 
 **TypeScript**
