@@ -77,14 +77,14 @@ libraries give every service the same delivery, retry and saga semantics.
 
 | Project | What it is | Stack | Get it |
 |---|---|---|---|
-| **[Snodra Server](https://github.com/snodra/snodra-server)** | The stateless gRPC router, dashboard and control plane | Rust, tonic | `docker run -p 7000:7000 -p 7001:7001 snodra/snodra-server:0.13.1` |
+| **[Snodra Server](https://github.com/snodra/snodra-server)** | The stateless gRPC router, dashboard and control plane | Rust, tonic | `docker run -p 7000:7000 -p 7001:7001 snodra/snodra-server:0.14.0` |
 | **[snodra-messaging](https://github.com/snodra/snodra-messaging)** | Spring Boot starter: buses, handlers, outbox, sagas, testing kits | Kotlin, Spring Boot 4 | [`snodra-messaging`](https://central.sonatype.com/artifact/com.damoreira.snodra/snodra-messaging) |
 | **[snodra-messaging-rs](https://github.com/snodra/snodra-messaging-rs)** | One builder for the hub client, event store, outbox and handlers, declaring message contracts to the server's schema catalogue | Rust | [`snodra-messaging`](https://crates.io/crates/snodra-messaging) |
 | **[snodra-messaging-go](https://github.com/snodra/snodra-messaging-go)** | Go client: handlers, buses, outbox, sagas, testing kits, declaring message contracts to the server's schema catalogue | Go | [`snodra-messaging`](https://pkg.go.dev/github.com/snodra/snodra-messaging-go) |
 | **[snodra-messaging-python](https://github.com/snodra/snodra-messaging-python)** | asyncio client: processors, control, dead letters, sagas, declaring message contracts to the server's schema catalogue | Python | [`snodra-messaging`](https://pypi.org/project/snodra-messaging/) |
 | **[snodra-messaging-ts](https://github.com/snodra/snodra-messaging-ts)** | TypeScript client: handlers, buses, outbox, sagas, testing kits, with the four store add-ons, declaring message contracts to the server's schema catalogue | TypeScript, Node 24 | [`snodra-messaging`](https://www.npmjs.com/package/snodra-messaging) |
 | **[snodra-event-browser](https://github.com/snodra/snodra-event-browser)** | Read-only event browser add-on for the dashboard | Rust | `docker run snodra/snodra-event-browser:0.5.0` |
-| **[snodra-catalog](https://github.com/snodra/snodra-catalog)** | Schema catalogue add-on: contract history, compatibility policies, deprecation, retirement, audit (administered from the server dashboard), and a `check` command for CI ([docs](https://snodra.damoreira.com/docs/tools/catalog/)) | Rust, PostgreSQL | [binaries](https://github.com/snodra/snodra-catalog/releases) |
+| **[snodra-catalog](https://github.com/snodra/snodra-catalog)** | Schema catalogue add-on: contract history, compatibility policies, deprecation, retirement, accepting an intended breaking version, audit (administered from the server dashboard), and a `check` command for CI ([docs](https://snodra.damoreira.com/docs/tools/catalog/)) | Rust, PostgreSQL | [binaries](https://github.com/snodra/snodra-catalog/releases) |
 | **[snodra-examples](https://github.com/snodra/snodra-examples)** | Five example services, one on each official library, in a local sandbox with two hubs, the event browser and catalogue add-ons, Kafka and a fake partner | Docker Compose | `make up` |
 | **[snodra-conformance](https://github.com/snodra/snodra-conformance)** | The protocol conformance runner and reference service | Rust | `cargo run -p snodra-conformance` |
 | **[snodra-site](https://github.com/snodra/snodra-site)** | The documentation portal behind `snodra.damoreira.com` | Astro Starlight | [snodra.damoreira.com](https://snodra.damoreira.com/docs/) |
@@ -94,7 +94,7 @@ libraries give every service the same delivery, retry and saga semantics.
 Run the server. It keeps no state, so this is safe to start on any machine:
 
 ```sh
-docker run --rm -p 7000:7000 -p 7001:7001 snodra/snodra-server:0.13.1
+docker run --rm -p 7000:7000 -p 7001:7001 snodra/snodra-server:0.14.0
 ```
 
 gRPC is on `7000` and the dashboard on <http://localhost:7001/ui/>. The server keeps a schema catalogue by default and
