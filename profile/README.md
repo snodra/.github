@@ -77,7 +77,7 @@ libraries give every service the same delivery, retry and saga semantics.
 
 | Project | What it is | Stack | Get it |
 |---|---|---|---|
-| **[Snodra Server](https://github.com/snodra/snodra-server)** | The stateless gRPC router, dashboard and control plane | Rust, tonic | `docker run -p 7000:7000 -p 7001:7001 snodra/snodra-server:0.12.0` |
+| **[Snodra Server](https://github.com/snodra/snodra-server)** | The stateless gRPC router, dashboard and control plane | Rust, tonic | `docker run -p 7000:7000 -p 7001:7001 snodra/snodra-server:0.12.1` |
 | **[snodra-messaging](https://github.com/snodra/snodra-messaging)** | Spring Boot starter: buses, handlers, outbox, sagas, testing kits | Kotlin, Spring Boot 4 | [`snodra-messaging`](https://central.sonatype.com/artifact/com.damoreira.snodra/snodra-messaging) |
 | **[snodra-messaging-rs](https://github.com/snodra/snodra-messaging-rs)** | One builder for the hub client, event store, outbox and handlers, declaring message contracts to the server's schema catalogue | Rust | [`snodra-messaging`](https://crates.io/crates/snodra-messaging) |
 | **[snodra-messaging-go](https://github.com/snodra/snodra-messaging-go)** | Go client: handlers, buses, outbox, sagas, testing kits, declaring message contracts to the server's schema catalogue | Go | [`snodra-messaging`](https://pkg.go.dev/github.com/snodra/snodra-messaging-go) |
@@ -94,7 +94,7 @@ libraries give every service the same delivery, retry and saga semantics.
 Run the server. It keeps no state, so this is safe to start on any machine:
 
 ```sh
-docker run --rm -p 7000:7000 -p 7001:7001 snodra/snodra-server:0.12.0
+docker run --rm -p 7000:7000 -p 7001:7001 snodra/snodra-server:0.12.1
 ```
 
 gRPC is on `7000` and the dashboard on <http://localhost:7001/ui/>. The server keeps a schema catalogue by default and
