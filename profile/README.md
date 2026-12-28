@@ -61,9 +61,9 @@ libraries give every service the same delivery, retry and saga semantics.
   construction with processed-event markers in the same store.
 - **Sagas built in.** Long-running processes with associations, deadlines and a relay that retries
   commands — no separate workflow engine to operate.
-- **Your infrastructure, your choice.** Kafka or RabbitMQ Streams for events; MongoDB, PostgreSQL or
-  MySQL for the outbox, markers, dead letters and saga state. One event store and one message store per
-  service, selected by an add-on.
+- **Your infrastructure, your choice.** Kafka (tested against Apache Kafka and Redpanda) or RabbitMQ Streams for
+  events; MongoDB, PostgreSQL or MySQL for the outbox, markers, dead letters and saga state. One event store and one
+  message store per service, selected by an add-on.
 - **One protocol, many languages.** The Kotlin, Rust, Go, Python and TypeScript clients are interchangeable in
   front of the server and on the event store: commands and queries, events, processors and sagas, the same delivery,
   retry and saga semantics. The
@@ -112,10 +112,10 @@ Add the client that matches your service.
 
 ```kotlin
 dependencies {
-    implementation("com.damoreira.snodra:snodra-messaging:0.14.+")
-    implementation("com.damoreira.snodra:snodra-messaging-kafka:0.14.+")   // or -rabbitmq
-    implementation("com.damoreira.snodra:snodra-messaging-mongo:0.14.+")   // or -jdbc
-    testImplementation("com.damoreira.snodra:snodra-messaging-test:0.14.+")
+    implementation("com.damoreira.snodra:snodra-messaging:0.15.+")
+    implementation("com.damoreira.snodra:snodra-messaging-kafka:0.15.+")   // or -rabbitmq
+    implementation("com.damoreira.snodra:snodra-messaging-mongo:0.15.+")   // or -jdbc
+    testImplementation("com.damoreira.snodra:snodra-messaging-test:0.15.+")
 }
 ```
 
@@ -195,7 +195,7 @@ whichever language it is written in.
 | [Go library](https://snodra.damoreira.com/docs/messaging/go/) | Quick start, configuration, API, testing and add-ons |
 | [Python library](https://snodra.damoreira.com/docs/messaging/python/) | Quick start, configuration, API, testing and add-ons |
 | [TypeScript library](https://snodra.damoreira.com/docs/messaging/typescript/) | Quick start, configuration, API, testing and add-ons |
-| [Add-ons](https://snodra.damoreira.com/docs/add-ons/) | Kafka, RabbitMQ Streams, MongoDB and SQL stores |
+| [Add-ons](https://snodra.damoreira.com/docs/add-ons/) | Kafka, RabbitMQ Streams, MongoDB and SQL stores; the Kafka add-ons are [tested against Apache Kafka and Redpanda](https://snodra.damoreira.com/docs/add-ons/kafka-compatible-brokers/) |
 | [Operations](https://snodra.damoreira.com/docs/operations/) | Upgrades, deployment and observability |
 | [Examples](https://snodra.damoreira.com/docs/examples/) | A working multi-service system with the sandbox |
 | [Integrations](https://snodra.damoreira.com/docs/integrations/) | Partner systems and external sources |
